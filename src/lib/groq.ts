@@ -4,8 +4,8 @@ import type { Insights, Archetype } from './octalysis';
 
 // OpenRouter — kimi-k2:free (то же семейство MoE, что использовалось на Groq)
 const advisorClient = new OpenAI({
-  baseURL: 'https://openrouter.ai/api/v1',
-  apiKey: process.env.OPENROUTER_API_KEY,
+  baseURL: 'https://api.groq.com/openai/v1',
+  apiKey: process.env.GROQ_API_KEY,
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -267,7 +267,7 @@ export async function getAiInterpretation(
 
   try {
     const response = await advisorClient.chat.completions.create({
-      model: 'moonshotai/kimi-k2-0905',
+      model: 'openai/gpt-oss-120b',
       messages: [
         {
           role: 'system',
